@@ -1,0 +1,27 @@
+@model List<WebShop.Models.Order>
+@{ ViewData["Title"] = "Mina beställningar"; }
+
+<h1>Mina beställningar</h1>
+
+@if (!Model.Any())
+{
+    <p>Du har inga beställningar än.</p>
+}
+else
+{
+    foreach (var order in Model)
+    {
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5>Beställning #@order.Id <small class="text-muted">– @order.OrderDate.ToString("yyyy-MM-dd")</small></h5>
+                <ul>
+                @foreach (var item in order.Items)
+                {
+                    <li>@item.ProductName × @item.Quantity – @(item.Price * item.Quantity) kr</li>
+                }
+                </ul>
+                <strong>Totalt: @order.Total kr</strong>
+            </div>
+        </div>
+    }
+}

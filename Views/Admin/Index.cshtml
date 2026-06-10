@@ -1,0 +1,26 @@
+@model List<WebShop.Models.Product>
+@{ ViewData["Title"] = "Admin – Produkter"; }
+
+<h1>Hantera produkter</h1>
+<a asp-action="Create" class="btn btn-success mb-3">+ Ny produkt</a>
+
+<table class="table">
+    <thead>
+        <tr><th>Namn</th><th>Pris</th><th></th></tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.Name</td>
+                <td>@p.Price kr</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@p.Id" class="btn btn-sm btn-outline-primary">Ändra</a>
+                    <form asp-action="Delete" asp-route-id="@p.Id" method="post" class="d-inline" onsubmit="return confirm('Ta bort produkten?');">
+                        <button class="btn btn-sm btn-outline-danger">Ta bort</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

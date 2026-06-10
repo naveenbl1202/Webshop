@@ -1,0 +1,40 @@
+@{
+    ViewData["Title"] = "Betalning";
+    var method = ViewBag.PaymentMethod as string;
+}
+
+<h1>Betalning – @method</h1>
+<p>Att betala: <strong>@ViewBag.Total kr</strong></p>
+
+<div class="alert alert-info">Detta är en simulerad betalning – inga riktiga pengar dras.</div>
+
+@if (method == "Swish")
+{
+    <p>📱 Öppna Swish-appen och godkänn betalningen till <strong>123 456 78 90</strong>.</p>
+}
+else if (method == "Kort")
+{
+    <div style="max-width:400px;">
+        <div class="mb-2"><label class="form-label">Kortnummer</label><input class="form-control" placeholder="4242 4242 4242 4242" /></div>
+        <div class="row">
+            <div class="col"><label class="form-label">Giltigt t.o.m.</label><input class="form-control" placeholder="12/29" /></div>
+            <div class="col"><label class="form-label">CVC</label><input class="form-control" placeholder="123" /></div>
+        </div>
+    </div>
+}
+else if (method == "Klarna")
+{
+    <p>🛍️ Med Klarna betalar du inom 30 dagar. Faktura skickas till din e-post.</p>
+}
+else
+{
+    <p>🏦 Överför beloppet till bankgiro <strong>5051-7657</strong> och ange ordernummer som referens.</p>
+}
+
+<form asp-action="PlaceOrder" method="post" class="mt-4">
+    <input type="hidden" name="customerName" value="@ViewBag.CustomerName" />
+    <input type="hidden" name="address" value="@ViewBag.Address" />
+    <input type="hidden" name="paymentMethod" value="@method" />
+    <button type="submit" class="btn btn-success btn-lg">Slutför betalning</button>
+    <a asp-action="Index" class="btn btn-link">← Tillbaka</a>
+</form>

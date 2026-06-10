@@ -1,0 +1,19 @@
+@model WebShop.Models.Order
+@{ ViewData["Title"] = "Tack!"; }
+
+<h1>Tack för din beställning! 🎉</h1>
+<p>Beställningsnummer: <strong>#@Model.Id</strong></p>
+<p>Datum: @Model.OrderDate.ToString("yyyy-MM-dd HH:mm")</p>
+<p>Betalsätt: <strong>@Model.PaymentMethod</strong></p>
+
+<h4>Sammanfattning</h4>
+<ul>
+@foreach (var item in Model.Items)
+{
+    <li>@item.ProductName × @item.Quantity – @(item.Price * item.Quantity) kr</li>
+}
+</ul>
+<h5>Totalt: @Model.Total kr</h5>
+
+<a asp-controller="Products" asp-action="Index" class="btn btn-primary">Fortsätt handla</a>
+<a asp-controller="Checkout" asp-action="MyOrders" class="btn btn-link">Mina beställningar</a>

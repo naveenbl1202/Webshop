@@ -1,0 +1,39 @@
+@model List<WebShop.Models.CartItem>
+@{ ViewData["Title"] = "Kundvagn"; }
+
+<h1>Din kundvagn</h1>
+
+@if (!Model.Any())
+{
+    <p>Din kundvagn är tom.</p>
+    <a asp-controller="Products" asp-action="Index" class="btn btn-primary">Till butiken</a>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr><th>Produkt</th><th>Pris</th><th>Antal</th><th>Summa</th><th></th></tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Name</td>
+                    <td>@item.Price kr</td>
+                    <td>@item.Quantity</td>
+                    <td>@(item.Price * item.Quantity) kr</td>
+                    <td>
+                        <form asp-action="Remove" method="post">
+                            <input type="hidden" name="id" value="@item.ProductId" />
+                            <button class="btn btn-sm btn-outline-danger">Ta bort</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <h4>Totalt: @Model.Sum(i => i.Price * i.Quantity) kr</h4>
+
+    <a asp-controller="Checkout" asp-action="Index" class="btn btn-success btn-lg mt-2">Till kassan →</a>
+}

@@ -1,0 +1,53 @@
+@model List<WebShop.Models.Product>
+@{
+    ViewData["Title"] = "Produkter";
+    var categories = ViewBag.Categories as List<string> ?? new List<string>();
+    var selected = ViewBag.SelectedCategory as string;
+    var search = ViewBag.Search as string;
+}
+
+<h1>Våra produkter</h1>
+
+<form asp-action="Index" method="get" class="row g-2 mb-3">
+    <div class="col-auto">
+        <input type="text" name="search" value="@search" class="form-control" placeholder="Sök produkt..." />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Sök</button>
+    </div>
+</form>
+
+<div class="mb-4">
+    <a asp-action="Index" class="btn btn-sm @(string.IsNullOrEmpty(selected) ? "btn-dark" : "btn-outline-dark")">Alla</a>
+    @foreach (var cat in categories)
+    {
+        <a asp-action="Index" asp-route-category="@cat" class="btn btn-sm @(selected == cat ? "btn-dark" : "btn-outline-dark")">@cat</a>
+    }
+</div>
+
+@if (!Model.Any())
+{
+    <p>Inga produkter hittades.</p>
+}
+
+<div class="row">
+    @foreach (var product in Model)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <img src="@product.ImageUrl" class="card-img-top" alt="@product.Name" style="height:250px; object-fit:cover;">
+                <div class="card-body">
+                    <span class="badge bg-secondary">@product.Category</span>
+                    <h5 class="card-title mt-2">@product.Name</h5>
+                    <p class="card-text">@product.Description</p>
+                    <p class="card-text"><strong>@product.Price kr</strong></p>
+                    <a asp-action="Details" asp-route-id="@product.Id" class="btn btn-outline-secondary">Visa</a>
+                    <form asp-controller="Cart" asp-action="Add" method="post" class="d-inline">
+                        <input type="hidden" name="id" value="@product.Id" />
+                        <button type="submit" class="btn btn-primary">Lägg i kundvagn</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    }
+</div>
